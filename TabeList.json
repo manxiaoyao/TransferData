@@ -1,0 +1,18 @@
+[
+  {
+    "Module": "MM",
+    "TableName": "Ba_Style",
+    "TableDesc": "款式表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "PP",
+    "TableName": "SP_ProdOrderHeaderCloud",
+    "TableDesc": "工单表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  }
+]
