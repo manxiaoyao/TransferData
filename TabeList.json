@@ -14,5 +14,77 @@
     "Count": 0,
     "IsSourceSucess": "",
     "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "StockTransactionRecord",
+    "TableDesc": "库存交易表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "StockTransactionRecordDetail",
+    "TableDesc": "库存交易明细表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_InventoryCheck",
+    "TableDesc": "调拨单表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_InventoryCheckDetail",
+    "TableDesc": "调拨单明细表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Inventory",
+    "TableDesc": "库存表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_ReceiveHeader",
+    "TableDesc": "收货单表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_ReceiveDetail",
+    "TableDesc": "收货单明细表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_ReceiveCost",
+    "TableDesc": "收货成本明细表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
+  },
+  {
+    "Module": "TT",
+    "TableName": "Wh_WareHouse",
+    "TableDesc": "仓库表",
+    "Count": 0,
+    "IsSourceSucess": "",
+    "IsTargetSucess": ""
   }
 ]
