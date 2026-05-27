@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+ï»¿using Microsoft.Data.SqlClient;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Data;
@@ -16,7 +16,7 @@ namespace TransferData
         }
 
         /// <summary>
-        /// È«¾Ö¼ÓÔØ
+        /// å…¨å±€åŠ è½½
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -31,7 +31,7 @@ namespace TransferData
             textBox3.Text = "initial catalog=19_ERP;data source=10.9.0.19;password=abc123!!@;User id=sa;MultipleActiveResultSets=True;application name=whweb;TrustServerCertificate=True;Encrypt=False;";
         }
         /// <summary>
-        /// Ğ£Ñé°´Å¥
+        /// æ ¡éªŒæŒ‰é’®
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -39,7 +39,7 @@ namespace TransferData
         {
             tabControl1.SelectedIndex = 0;
             tbMsg.Text = "";
-            // ´´½¨²¢ÏÔÊ¾ÕÚÕÖ²ã
+            // åˆ›å»ºå¹¶æ˜¾ç¤ºé®ç½©å±‚
             QueryOverlayManager _overlay = new QueryOverlayManager(this);
             _overlay.ShowMask();
 
@@ -47,7 +47,7 @@ namespace TransferData
 
             try
             {
-                //Ğ£Ñé
+                //æ ¡éªŒ
                 var isSucess = Validation();
                 if (!isSucess)
                     return;
@@ -74,7 +74,7 @@ namespace TransferData
                 dataGridView1.AutoGenerateColumns = false;
                 dataGridView1.DataSource = List;
 
-                // 3. ÊÖ¶¯¶¨ÒåÁĞ£¨¿ÉÑ¡µ«ÍÆ¼ö£©
+                // 3. æ‰‹åŠ¨å®šä¹‰åˆ—ï¼ˆå¯é€‰ä½†æ¨èï¼‰
                 if (dataGridView1.Columns.Count == 0)
                 {
                     AddCol();
@@ -83,7 +83,7 @@ namespace TransferData
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ğ£ÑéÊ§°Ü: {ex.Message}", "´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"æ ¡éªŒå¤±è´¥: {ex.Message}", "é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -96,30 +96,70 @@ namespace TransferData
         }
         private void DataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            // ½ö´¦Àí¸´Ñ¡¿òÁĞµã»÷
-            if (e.ColumnIndex == dataGridView1.Columns["Select"].Index)
+            // ä»…å¤„ç†å¤é€‰æ¡†åˆ—ç‚¹å‡»
+            if (e.ColumnIndex == dataGridView1.Columns["Select"].Index&& e.RowIndex != -1)
             {
-                // »ñÈ¡µ±Ç°ĞĞÊı¾İ
+                // è·å–å½“å‰è¡Œæ•°æ®
                 var item = ((List<TableItem>)dataGridView1.DataSource)[e.RowIndex];
 
-                // ÇĞ»»Ñ¡ÖĞ×´Ì¬
+                // åˆ‡æ¢é€‰ä¸­çŠ¶æ€
                 item.Selected = !item.Selected;
 
-                // Ç¿ÖÆË¢ĞÂµ±Ç°ĞĞ£¨±ÜÃâÏÔÊ¾ÑÓ³Ù£©
+                // å¼ºåˆ¶åˆ·æ–°å½“å‰è¡Œï¼ˆé¿å…æ˜¾ç¤ºå»¶è¿Ÿï¼‰
                 dataGridView1.InvalidateCell(e.ColumnIndex, e.RowIndex);
             }
         }
+
+
+
+
+        private void DataGridView1_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            // 1. åˆ¤æ–­ç‚¹å‡»çš„æ˜¯å¦æ˜¯CheckBoxåˆ—ï¼ˆç´¢å¼•0ï¼‰
+            if (e.ColumnIndex == 0)
+            {
+                // 2. è·å–å½“å‰è¡¨å¤´çŠ¶æ€ï¼ˆè‹¥ä¸ºnullåˆ™é»˜è®¤å…¨ä¸é€‰ï¼‰
+                bool? currentState = dataGridView1.Columns[0].HeaderCell.Value as bool?;
+                if (currentState == null)
+                {
+                    currentState = false; // é»˜è®¤å…¨ä¸é€‰
+                }
+
+                // 3. å–åçŠ¶æ€ï¼ˆå…¨é€‰ â†” å…¨ä¸é€‰ï¼‰
+                bool newState = !currentState.Value;
+
+                // 4. éå†æ‰€æœ‰è¡Œï¼Œè®¾ç½®å¤é€‰æ¡†å€¼ï¼ˆè·³è¿‡æ–°è¡Œï¼‰
+                foreach (DataGridViewRow row in dataGridView1.Rows)
+                {
+                    if (!row.IsNewRow) // é¿å…å½±å“æ•°æ®è¾“å…¥è¡Œ
+                    {
+                        row.Cells[0].Value = newState;
+                    }
+                }
+
+                // 5. æ‰‹åŠ¨æ›´æ–°è¡¨å¤´å¤é€‰æ¡†çŠ¶æ€ï¼ˆå…³é”®ï¼šç¡®ä¿è¡¨å¤´ä¸æ•°æ®è¡ŒåŒæ­¥ï¼‰
+                dataGridView1.Columns[0].HeaderCell.Value = newState;
+
+
+
+                // 6. åˆ·æ–°è§†å›¾
+                dataGridView1.Refresh();
+            }
+        }
+
+
+
         private void AddCol()
         {
-            // ¹Ø¼üÉèÖÃ£ºÔÊĞíÓÃ»§±à¼­µ¥Ôª¸ñ
+            // å…³é”®è®¾ç½®ï¼šå…è®¸ç”¨æˆ·ç¼–è¾‘å•å…ƒæ ¼
             dataGridView1.EditMode = DataGridViewEditMode.EditOnEnter;
             dataGridView1.Columns.Add(new DataGridViewCheckBoxColumn
             {
                 Name = "Select",
-                HeaderText = "Ñ¡Ôñ",
+                HeaderText = "é€‰æ‹©",
                 DataPropertyName = nameof(TableItem.Selected)
             });
-            // ×¢²áµã»÷ÊÂ¼ş
+            // æ³¨å†Œç‚¹å‡»äº‹ä»¶
             dataGridView1.CellContentClick += DataGridView1_CellContentClick;
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
@@ -127,6 +167,10 @@ namespace TransferData
                 HeaderText = "Module",
                 DataPropertyName = nameof(TableItem.Module)
             });
+            // åˆå§‹åŒ–è¡¨å¤´å¤é€‰æ¡†çŠ¶æ€ï¼ˆå…³é”®ï¼šæ˜¾å¼è®¾ç½®è¡¨å¤´Valueï¼‰
+            dataGridView1.Columns[0].HeaderCell.Value = false; // é»˜è®¤å…¨ä¸é€‰
+
+
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "TableName",
@@ -163,6 +207,8 @@ namespace TransferData
                 HeaderText = "TargetCount",
                 DataPropertyName = nameof(TableItem.TargetCount)
             });
+             
+            dataGridView1.ColumnHeaderMouseClick += DataGridView1_ColumnHeaderMouseClick;
         }
 
 
@@ -196,19 +242,19 @@ namespace TransferData
         private async void button3_Click(object sender, EventArgs e)
         {
             var list = ((List<TableItem>)dataGridView1.DataSource);
-            if(list==null)
+            if (list == null)
             {
                 MessageBox.Show($"Please select the table to export", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            if (list.Where(o=>o.IsSourceSucess=="Y"&&o.IsTargetSucess=="Y") == null)
+            if (list.Where(o => o.IsSourceSucess == "Y" && o.IsTargetSucess == "Y") == null)
             {
                 MessageBox.Show($"Please select the table to export", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             tabControl1.SelectedIndex = 1;
             tbMsg.Text = "";
-            // ´´½¨²¢ÏÔÊ¾ÕÚÕÖ²ã
+            // åˆ›å»ºå¹¶æ˜¾ç¤ºé®ç½©å±‚
             QueryOverlayManager _overlay = new QueryOverlayManager(this);
             _overlay.ShowMask();
             try
@@ -223,54 +269,54 @@ namespace TransferData
                 string groupId = await SQLHelper.GetGroupId(textBox2.Text, textBox1.Text);
                 foreach (var item in list)
                 {
-                    // ×·¼Ó´øÊ±¼ä´ÁµÄÎÄ±¾£¨×Ô¶¯»»ĞĞ£©
-                    tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ¿ªÊ¼µ¼Èë±í:{item.TableName}\r\n");
-                    var dataTable = await SQLHelper.GetTableData(textBox2.Text, item.TableName, groupId); 
+                    // è¿½åŠ å¸¦æ—¶é—´æˆ³çš„æ–‡æœ¬ï¼ˆè‡ªåŠ¨æ¢è¡Œï¼‰
+                    tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] å¼€å§‹å¯¼å…¥è¡¨:{item.TableName}\r\n");
+                    var dataTable = await SQLHelper.GetTableData(textBox2.Text, item.TableName, groupId);
                     var dataTable2 = await SQLHelper.GetTableData(textBox3.Text, item.TableName, groupId);
-                    // Ö´ĞĞÉ¾³ı²Ù×÷
+                    // æ‰§è¡Œåˆ é™¤æ“ä½œ
                     RemoveMatchingRows(dataTable, dataTable2);
-                    tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ±í:{item.TableName} Source²éÑ¯µ½¼ÇÂ¼:{dataTable.Rows.Count}Ìõ\r\n");
+                    tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] è¡¨:{item.TableName} SourceæŸ¥è¯¢åˆ°è®°å½•:{dataTable.Rows.Count}æ¡\r\n");
                     if (dataTable.Rows.Count == 0)
                     {
-                        tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ±í:{item.TableName} SourceÎ´²éÑ¯µ½¼ÇÂ¼,µ¼³ö½áÊø\r\n");
+                        tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] è¡¨:{item.TableName} SourceæœªæŸ¥è¯¢åˆ°è®°å½•,å¯¼å‡ºç»“æŸ\r\n");
                         continue;
                     }
 
                     using (var connection = new SqlConnection(textBox3.Text))
                     {
-                        connection.Open(); 
-                        // 3. ÅäÖÃÅúÁ¿¸´ÖÆÑ¡Ïî
-                        var bulkOptions =SqlBulkCopyOptions.KeepIdentity |SqlBulkCopyOptions.TableLock;
+                        connection.Open();
+                        // 3. é…ç½®æ‰¹é‡å¤åˆ¶é€‰é¡¹
+                        var bulkOptions = SqlBulkCopyOptions.KeepIdentity | SqlBulkCopyOptions.TableLock;
 
-                        using (var bulkCopy = new SqlBulkCopy(connection,bulkOptions,null)) // Íâ²¿ÊÂÎñ£¨null±íÊ¾ÄÚ²¿ÊÂÎñ£©
+                        using (var bulkCopy = new SqlBulkCopy(connection, bulkOptions, null)) // å¤–éƒ¨äº‹åŠ¡ï¼ˆnullè¡¨ç¤ºå†…éƒ¨äº‹åŠ¡ï¼‰
                         {
-                            // 4. ĞÔÄÜÓÅ»¯²ÎÊı
-                            bulkCopy.BatchSize = 10000;      // Ã¿Åú2ÍòĞĞ
-                            bulkCopy.BulkCopyTimeout = 120;  // ³¬Ê±120Ãë
+                            // 4. æ€§èƒ½ä¼˜åŒ–å‚æ•°
+                            bulkCopy.BatchSize = 10000;      // æ¯æ‰¹2ä¸‡è¡Œ
+                            bulkCopy.BulkCopyTimeout = 120;  // è¶…æ—¶120ç§’
 
-                            // 5. Ä¿±ê±íÅäÖÃ
+                            // 5. ç›®æ ‡è¡¨é…ç½®
                             bulkCopy.DestinationTableName = item.TableName;
-                            await SQLHelper.BulkCopyByColumnName(connection,bulkCopy, dataTable, item.TableName);
+                            await SQLHelper.BulkCopyByColumnName(connection, bulkCopy, dataTable, item.TableName);
                             try
                             {
-                                // 7. Ö´ĞĞÅúÁ¿²åÈë
+                                // 7. æ‰§è¡Œæ‰¹é‡æ’å…¥
                                 bulkCopy.WriteToServer(dataTable);
-                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ±í:{item.TableName} ³É¹¦µ¼Èë {dataTable.Rows.Count} Ìõ¼ÇÂ¼\r\n"); 
+                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] è¡¨:{item.TableName} æˆåŠŸå¯¼å…¥ {dataTable.Rows.Count} æ¡è®°å½•\r\n");
                             }
                             catch (SqlException ex)
-                            { 
-                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ±í:{item.TableName} Êı¾İ¿â´íÎó{ex.Number} - {ex.Message}\r\n");
+                            {
+                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] è¡¨:{item.TableName} æ•°æ®åº“é”™è¯¯{ex.Number} - {ex.Message}\r\n");
                             }
                             catch (InvalidOperationException ex)
                             {
-                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] ±í:{item.TableName} ²åÈëÊ§°Ü: {ex.Message}\r\n");
+                                tbMsg.AppendText($"[{DateTime.Now:HH:mm:ss}] è¡¨:{item.TableName} æ’å…¥å¤±è´¥: {ex.Message}\r\n");
                             }
                         }
                     }
 
 
 
-                    // ¹ö¶¯µ½×îĞÂÄÚÈİ
+                    // æ»šåŠ¨åˆ°æœ€æ–°å†…å®¹
                     tbMsg.ScrollToCaret();
 
                 }
@@ -310,17 +356,17 @@ namespace TransferData
         {
 
         }
-        public static void RemoveMatchingRows(DataTable sourceTable,DataTable referenceTable)
+        public static void RemoveMatchingRows(DataTable sourceTable, DataTable referenceTable)
         {
-            // ÑéÖ¤ÊäÈëÓĞĞ§ĞÔ
+            // éªŒè¯è¾“å…¥æœ‰æ•ˆæ€§
             if (sourceTable == null || referenceTable == null)
-                throw new ArgumentNullException("Êı¾İ±í²»ÄÜÎª¿Õ");
+                throw new ArgumentNullException("æ•°æ®è¡¨ä¸èƒ½ä¸ºç©º");
 
             if (!sourceTable.Columns.Contains("Id") ||
                 !referenceTable.Columns.Contains("Id"))
-                throw new ArgumentException("Êı¾İ±í±ØĞë°üº¬IDÁĞ");
+                throw new ArgumentException("æ•°æ®è¡¨å¿…é¡»åŒ…å«IDåˆ—");
 
-            // ´´½¨ID¼¯ºÏ£¨Ê¹ÓÃHashSetÌá¸ß²éÑ¯Ğ§ÂÊ£©
+            // åˆ›å»ºIDé›†åˆï¼ˆä½¿ç”¨HashSetæé«˜æŸ¥è¯¢æ•ˆç‡ï¼‰
             var idsToRemove = new HashSet<object>(
                 referenceTable.AsEnumerable()
                     .Select(row => row["Id"])
@@ -328,16 +374,16 @@ namespace TransferData
                     .Distinct()
             );
 
-            // ´ÓºóÍùÇ°±éÀú±ÜÃâË÷ÒıÎÊÌâ
+            // ä»åå¾€å‰éå†é¿å…ç´¢å¼•é—®é¢˜
             for (int i = sourceTable.Rows.Count - 1; i >= 0; i--)
             {
                 var row = sourceTable.Rows[i];
                 var idValue = row["Id"];
 
-                // ´¦ÀíDBNullÖµ
+                // å¤„ç†DBNullå€¼
                 if (idValue == DBNull.Value) continue;
 
-                // Èç¹ûID´æÔÚÓÚµÚ¶ş¸ö±íÖĞ£¬É¾³ı¸ÃĞĞ
+                // å¦‚æœIDå­˜åœ¨äºç¬¬äºŒä¸ªè¡¨ä¸­ï¼Œåˆ é™¤è¯¥è¡Œ
                 if (idsToRemove.Contains(idValue))
                 {
                     sourceTable.Rows.RemoveAt(i);
